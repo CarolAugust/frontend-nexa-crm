@@ -5,7 +5,7 @@ import { Box, Typography } from '@mui/material';
 import { LayoutDashboard, Users, ContactRound, Handshake, ArrowUpRight, Sparkles, Layers } from 'lucide-react';
 const rotas = [{ caminho: '/painel', titulo: 'Visão geral', icone: LayoutDashboard }, { caminho: '/clientes', titulo: 'Clientes', icone: Users }, { caminho: '/leads', titulo: 'Leads', icone: ContactRound }, { caminho: '/oportunidades', titulo: 'Oportunidades', icone: Handshake }];
 export function BarraLateral({ aoNavegar }: { aoNavegar?: () => void }) {
-  const caminhoAtual = usePathname();
+  const caminhoAtual = usePathname().replace(/\/$/, '') || '/painel';
   return <Box sx={{ width: 244, height: '100%', bgcolor: '#111827', color: '#9CA7BA', display: 'flex', flexDirection: 'column', p: 2.5 }}>
     <Link href="/painel" onClick={aoNavegar}><Box sx={{ display: 'flex', alignItems: 'center', gap: 1.3, color: 'white', px: 1, py: 2, mb: 4 }}><Box sx={{ bgcolor: '#2563EB', p: 1, borderRadius: 2, display: 'flex' }}><Layers size={24} /></Box><Typography sx={{ fontWeight: 800, fontSize: 27, letterSpacing: '-1px' }}>nexa<span style={{ color: '#778397', fontSize: 12, marginLeft: 8, letterSpacing: 1 }}>CRM</span></Typography></Box></Link>
     <Typography sx={{ fontSize: 10, letterSpacing: 1.7, fontWeight: 700, px: 1.5, mb: 1.5 }}>ESPAÇO DE TRABALHO</Typography>
