@@ -1,5 +1,6 @@
 import axios from 'axios';
-export const api = axios.create({ baseURL: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api', timeout: 10000 });
+import { demonstracao } from "./demonstracao";
+export const api = axios.create({ ...(process.env.NEXT_PUBLIC_DEMO === 'true' ? { adapter: demonstracao } : {}), baseURL: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api', timeout: 10000 });
 export function descreverErro(erro: unknown): string {
   if (axios.isAxiosError(erro)) {
     const mensagem = erro.response?.data?.message;
